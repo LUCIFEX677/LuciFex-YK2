@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUCIFEX YK2 | Archivo de Moda Alternativa</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for Gothic/Cyberpunk/Y2K aesthetic -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Syne:wght@700;800&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            background-color: #030303;
+            color: #f3f4f6;
+            font-family: 'Syne', sans-serif;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(255, 0, 60, 0.15) 0%, transparent 45%),
+                radial-gradient(circle at 90% 80%, rgba(255, 0, 60, 0.08) 0%, transparent 45%),
+                linear-gradient(rgba(30, 30, 30, 0.2) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(30, 30, 30, 0.2) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 25px 25px, 25px 25px;
+        }
+
+        .font-gothic {
+            font-family: 'UnifrakturMaguntia', serif;
+        }
+
+        .font-cyber {
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        /* Glitch text effect */
+        .glitch-wrapper {
+            position: relative;
+        }
+        
+        .glitch-text::before,
+        .glitch-text::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #030303;
+        }
+
+        .glitch-text::before {
+            left: 2px;
+            text-shadow: -1px 0 #ff003c;
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim 6s infinite linear alternate-reverse;
+        }
+
+        .glitch-text::after {
+            left: -2px;
+            text-shadow: -1px 0 #00e5ff, 0 1px #ff003c;
+            clip: rect(85px, 450px, 140px, 0);
+            animation: glitch-anim2 6s infinite linear alternate-reverse;
+        }
+
+        @keyframes glitch-anim {
+            0% { clip: rect(15px, 9999px, 66px, 0); }
+            100% { clip: rect(34px, 9999px, 55px, 0); }
+        }
+
+        @keyframes glitch-anim2 {
+            0% { clip: rect(70px, 9999px, 105px, 0); }
+            100% { clip: rect(12px, 9999px, 85px, 0); }
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050505;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #ff003c;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #b3002a;
+        }
+
+        /* Scanline retro overlay */
+        .scanlines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                rgba(18, 16, 16, 0) 50%, 
+                rgba(0, 0, 0, 0.25) 50%
+            );
+            background-size: 100% 4px;
+            z-index: 999;
+            pointer-events: none;
+            opacity: 0.2;
+        }
+
+        /* Technical Blueprint blueprint pattern styling */
+        .blueprint-container {
+            background-color: #050507;
+            background-image: 
+                linear-gradient(rgba(255, 0, 60, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 0, 60, 0.05) 1px, transparent 1px);
+            background-size: 15px 15px;
+            border: 1px solid rgba(255, 0, 60, 0.15);
+            position: relative;
+        }
+
+        .product-card {
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px -5px rgba(255, 0, 60, 0.2);
+            border-color: rgba(255, 0, 60, 0.4);
+        }
+    </style>
+</head>
+<body class="min-h-screen relative overflow-x-hidden selection:bg-red-600 selection:text-white pb-12">
+
+    <div class="scanlines"></div>
+
+    <!-- NAVIGATION HEADER -->
+    <header class="border-b border-zinc-900 bg-black/95 backdrop-blur-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-24 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-4 group">
+                <!-- Brand Official Logo -->
+                <img src="logo de LUCIFEX2.jpg4.jpg" alt="LUCIFEX YK2" class="h-14 w-auto object-contain brightness-110 group-hover:scale-105 transition-transform duration-300">
+                <span class="text-xs font-cyber tracking-widest text-zinc-500 hidden sm:inline">// ARCHIVO DE IDENTIDAD</span>
+            </a>
+            
+            <nav class="hidden md:flex items-center gap-8 font-cyber text-[11px] tracking-widest text-zinc-400">
+                <a href="#manifiesto" class="hover:text-red-500 transition-colors">[ FILOSOFÍA ]</a>
+                <a href="#archivo-tecnico" class="hover:text-red-500 transition-colors">[ PLANOS TÉCNICOS ]</a>
+                <a href="#comunidad" class="hover:text-red-500 transition-colors">[ COMUNIDAD ]</a>
+                <a href="#soporte" class="hover:text-red-500 transition-colors">[ CONSULTAS ]</a>
+            </nav>
+
+            <div class="flex items-center gap-4">
+                <a href="https://wa.me/584244253010" target="_blank" rel="noopener noreferrer" 
+                   class="bg-red-600 hover:bg-red-700 text-white font-cyber text-xs px-5 py-3 rounded border border-red-500 shadow-[0_0_15px_rgba(255,0,60,0.3)] transition-all flex items-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <span>CONECTAR</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO BANNER -->
+    <section class="relative min-h-[60vh] flex items-center justify-center border-b border-zinc-900 py-20 px-4">
+        <div class="max-w-5xl mx-auto text-center relative z-10 space-y-8">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 border border-red-500/20 bg-red-950/10 text-red-500 font-cyber text-[10px] tracking-widest rounded-full mb-2">
+                <i class="fa-solid fa-bolt animate-pulse"></i> METALCORE & GRUNGE ARCHIVE // VENEZUELA
+            </div>
+            
+            <div class="flex justify-center mb-6">
+                <!-- Centerpiece Big Logo instead of just plain text -->
+                <img src="logo de LUCIFEX2.jpg" alt="LUCIFEX YK2 Logo Principal" class="max-h-48 sm:max-h-60 w-auto object-contain drop-shadow-[0_0_35px_rgba(255,0,60,0.25)]">
+            </div>
+
+            <p class="text-zinc-400 font-cyber text-xs sm:text-sm tracking-widest max-w-2xl mx-auto uppercase leading-relaxed">
+                Rechazamos la producción masiva. Diseñamos siluetas exageradas, acabados envejecidos de lavado ácido y costuras reforzadas para la resistencia de la calle.
+            </p>
+
+            <div class="pt-4 flex flex-wrap justify-center gap-4">
+                <a href="#archivo-tecnico" class="px-8 py-3.5 bg-red-600 text-white font-cyber font-black text-xs tracking-widest border border-red-500 hover:bg-transparent hover:text-red-500 transition-all duration-300">
+                    EXPLORAR ESQUEMAS
+                </a>
+                <a href="https://wa.me/584244253010?text=Hola%20Lucifex%20YK2!%20Quiero%20más%20información%20sobre%20su%20archivo%20de%20prendas." target="_blank" 
+                   class="px-8 py-3.5 bg-transparent text-white font-cyber font-semibold text-xs tracking-widest border border-zinc-800 hover:border-red-500 hover:text-red-500 transition-all duration-300">
+                    ATENCIÓN AL CLIENTE <i class="fa-solid fa-chevron-right ml-1"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- MANIFESTO SECTION -->
+    <section id="manifiesto" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-b border-zinc-900">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-5 space-y-6">
+                <span class="text-xs font-cyber text-red-500 tracking-widest uppercase block">[ LA FILOSOFÍA DETRÁS DEL METAL ]</span>
+                <h2 class="text-4xl font-cyber font-black text-white uppercase tracking-tight leading-none">
+                    MÁS QUE PRENDAS, <br>Un <span class="text-red-600 font-gothic lowercase text-5xl">Ritual de Identidad</span>
+                </h2>
+                <p class="text-zinc-400 text-sm leading-relaxed">
+                    La ropa que usamos es nuestra primera armadura ante el mundo. En <strong>LUCIFEX YK2</strong> nos inspiramos profundamente en los foros antiguos de internet, la crudeza visual de las bandas de metal alternativo y el estilo desinteresado e hiper-personalizado que hoy inunda los tableros de Pinterest. 
+                </p>
+                <p class="text-zinc-400 text-sm leading-relaxed">
+                    Creemos firmemente en el rechazo de la moda masiva rápida. Cada silueta, costura roja y detalle metálico de nuestras colecciones representa un tributo al movimiento ciber-industrial y al grunge de finales de los noventa.
+                </p>
+
+                <!-- DIRECCIÓN CREATIVA Y FUNDADORES -->
+                <div class="pt-6 border-t border-zinc-900/60 space-y-4">
+                    <span class="text-[10px] font-cyber text-zinc-500 tracking-widest uppercase block">// DIRECCIÓN DE ARCHIVO CO-CREADORES</span>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="p-3 border border-zinc-900 bg-zinc-950/80 rounded flex flex-col justify-between">
+                            <span class="font-cyber text-[11px] text-white font-black tracking-wider block">FELIX SARTI</span>
+                            <span class="text-[8px] text-red-500 uppercase tracking-widest font-cyber mt-1">SASTRE INDUSTRIAL & CURADOR</span>
+                        </div>
+                        <div class="p-3 border border-zinc-900 bg-zinc-950/80 rounded flex flex-col justify-between">
+                            <span class="font-cyber text-[11px] text-white font-black tracking-wider block">LUCIANA CHAVEZ</span>
+                            <span class="text-[8px] text-red-500 uppercase tracking-widest font-cyber mt-1">DIRECTORA DE ARTE DIGITAL</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pt-4">
+                    <a href="https://wa.me/584244253010?text=Hola%20Lucifex%20YK2!%20Me%20encanta%20su%20concepto.%20¿Me%20darían%20más%20información?" 
+                       target="_blank" 
+                       class="inline-flex items-center gap-2 text-xs font-cyber tracking-widest text-red-500 hover:text-white transition-colors">
+                        CONECTA CON NOSOTROS <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <!-- Fact 1 -->
+                <div class="p-8 border border-zinc-900 bg-[#060608]/50 space-y-4 rounded-lg">
+                    <div class="text-red-500 text-3xl"><i class="fa-solid fa-skull"></i></div>
+                    <h3 class="font-cyber font-bold text-white text-base uppercase">[ ALTA DENSIDAD ]</h3>
+                    <p class="text-zinc-400 text-xs leading-relaxed">
+                        Trabajamos exclusivamente con algodón pesado de más de 240g de gramaje para garantizar esa caída boxy impecable y una durabilidad extrema en tus camisetas.
+                    </p>
+                </div>
+                <!-- Fact 2 -->
+                <div class="p-8 border border-zinc-900 bg-[#060608]/50 space-y-4 rounded-lg">
+                    <div class="text-red-500 text-3xl"><i class="fa-solid fa-truck-fast"></i></div>
+                    <h3 class="font-cyber font-bold text-white text-base uppercase">[ ENVÍO DIRECTO VZLA ]</h3>
+                    <p class="text-zinc-400 text-xs leading-relaxed">
+                        Despachamos de forma inmediata a todo el país vía MRW, Zoom o Tealca, coordinando cada detalle en tiempo real por soporte telefónico.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BLUEPRINT CATALOGUE SECTION -->
+    <section id="archivo-tecnico" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-b border-zinc-900">
+        
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 pb-6 border-b border-zinc-900 gap-6">
+            <div>
+                <span class="text-xs font-cyber text-red-500 tracking-widest uppercase block">[ ARCHIVO TÉCNICO ]</span>
+                <h2 class="text-3xl font-cyber font-black tracking-wide text-white uppercase flex items-center gap-3 mt-1">
+                    <span class="w-2.5 h-6 bg-red-600 inline-block"></span>
+                    MOCKUPS & ESQUEMAS <span class="text-red-600">DROP // 01</span>
+                </h2>
+                <p class="text-zinc-500 text-xs uppercase tracking-wider mt-1 font-cyber">Diseño puro y patronaje vectorial para confección industrial alternativa</p>
+            </div>
+            
+            <div class="flex flex-wrap gap-2 font-cyber text-xs">
+                <button onclick="filterProducts('all')" id="btn-all" class="filter-btn active px-4 py-2 bg-red-600 text-white rounded border border-red-500 transition-all">[ MOSTRAR TODO ]</button>
+                <button onclick="filterProducts('tops')" id="btn-tops" class="filter-btn px-4 py-2 bg-zinc-900/50 text-zinc-400 rounded border border-zinc-800 hover:text-white hover:border-zinc-700 transition-all">TOPS / SUDADERAS</button>
+                <button onclick="filterProducts('bottoms')" id="btn-bottoms" class="filter-btn px-4 py-2 bg-zinc-900/50 text-zinc-400 rounded border border-zinc-800 hover:text-white hover:border-zinc-700 transition-all">PANTALONES</button>
+                <button onclick="filterProducts('shoes')" id="btn-shoes" class="filter-btn px-4 py-2 bg-zinc-900/50 text-zinc-400 rounded border border-zinc-800 hover:text-white hover:border-zinc-700 transition-all">CALZADO</button>
+            </div>
+        </div>
+
+        <!-- Blueprint cards container grid -->
+        <div id="product-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Dynamically populated via JS to avoid duplicated HTML and assure strict filtering -->
+        </div>
+    </section>
+
+    <!-- REVIEWS / GUESTBOOK SECTION -->
+    <section id="comunidad" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-b border-zinc-900">
+        <div class="text-center space-y-4 mb-16">
+            <span class="text-xs font-cyber text-red-500 tracking-widest uppercase block">[ OPINIONES // FEEDBACK DE LA CALLE ]</span>
+            <h2 class="text-4xl font-cyber font-black text-white uppercase tracking-tight">
+                GUESTBOOK DE NUESTRO <span class="text-red-600">FORO PRIVADO</span>
+            </h2>
+            <p class="text-zinc-500 text-xs sm:text-sm uppercase tracking-widest max-w-xl mx-auto">
+                No confíes en nuestra palabra, confía en el veredicto del movimiento. Comentarios rescatados de la comunidad Y2K local.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Review 1 -->
+            <div class="p-6 border border-zinc-900 bg-zinc-950/60 rounded-lg flex flex-col justify-between space-y-4">
+                <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed">
+                    "Increíble el grosor de la camiseta 'Angelus'. En Venezuela es súper difícil conseguir ropa alternativa que no se dañe a la primera lavada. El envío a Valencia llegó al día siguiente de confirmar la talla por WhatsApp."
+                </p>
+                <div class="flex items-center justify-between border-t border-zinc-900 pt-4">
+                    <div class="flex flex-col">
+                        <span class="font-cyber text-xs text-white font-bold">@gabriel_goth98</span>
+                        <span class="text-[9px] text-zinc-500 uppercase tracking-widest mt-0.5">Valencia, Carabobo</span>
+                    </div>
+                    <span class="text-xs text-red-500 font-cyber font-bold">// VERIFICADO</span>
+                </div>
+            </div>
+
+            <!-- Review 2 -->
+            <div class="p-6 border border-zinc-900 bg-zinc-950/60 rounded-lg flex flex-col justify-between space-y-4">
+                <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed">
+                    "Los jeans 'Heaven Can Wait' tienen una bota exageradamente ancha tal cual las fotos de Pinterest. Los bordados en hilo rojo son impecables. Felix me guió personalmente con el tallaje."
+                </p>
+                <div class="flex items-center justify-between border-t border-zinc-900 pt-4">
+                    <div class="flex flex-col">
+                        <span class="font-cyber text-xs text-white font-bold">@valeria.cyberg</span>
+                        <span class="text-[9px] text-zinc-500 uppercase tracking-widest mt-0.5">Caracas, Distrito Capital</span>
+                    </div>
+                    <span class="text-xs text-red-500 font-cyber font-bold">// VERIFICADO</span>
+                </div>
+            </div>
+
+            <!-- Review 3 -->
+            <div class="p-6 border border-zinc-900 bg-zinc-950/60 rounded-lg flex flex-col justify-between space-y-4">
+                <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed">
+                    "Excelente trato de Luciana. Las Vans Grunge con las cadenas son brutales, un concepto único en calzado alternativo que no se ve en otras marcas nacionales."
+                </p>
+                <div class="flex items-center justify-between border-t border-zinc-900 pt-4">
+                    <div class="flex flex-col">
+                        <span class="font-cyber text-xs text-white font-bold">@dark_skater</span>
+                        <span class="text-[9px] text-zinc-500 uppercase tracking-widest mt-0.5">Maracaibo, Zulia</span>
+                    </div>
+                    <span class="text-xs text-red-500 font-cyber font-bold">// VERIFICADO</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DIRECT CONTACT & INFORMATION ZONE -->
+    <section id="soporte" class="bg-[#070709] border-t border-zinc-900 py-16 px-4">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-12">
+            
+            <!-- Store Bio -->
+            <div class="space-y-4">
+                <h3 class="text-lg font-cyber font-bold text-white tracking-widest uppercase flex items-center gap-2">
+                    <i class="fa-solid fa-skull text-red-500"></i> LUCIFEX YK2 // ARCHIVO
+                </h3>
+                <p class="text-zinc-400 text-sm leading-relaxed">
+                    Dirigido por la visión conjunta de <strong>Felix Sarti</strong> y <strong>Luciana Chavez</strong>. Inspirados por las siluetas grunge pesadas y la estética techno-goth de Pinterest. Nos enfocamos en traer un diseño exclusivo libre de producciones masivas.
+                </p>
+                <div class="text-zinc-500 text-xs font-cyber flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                    CONEXIÓN DIRECTA: <span class="text-green-500 font-bold">ONLINE</span>
+                </div>
+            </div>
+
+            <!-- FAQ Summary -->
+            <div class="space-y-4">
+                <h3 class="text-lg font-cyber font-bold text-white tracking-widest uppercase flex items-center gap-2">
+                    <i class="fa-solid fa-circle-info text-red-500"></i> INFORMACIÓN CLAVE
+                </h3>
+                <div class="space-y-2 text-zinc-400 text-sm">
+                    <details class="bg-zinc-950/40 border border-zinc-900 rounded p-2.5 cursor-pointer">
+                        <summary class="font-cyber text-xs text-white font-bold uppercase select-none">¿Hacen envíos a todo el país?</summary>
+                        <p class="text-xs text-zinc-400 mt-2 leading-relaxed">Sí, realizamos envíos inmediatos y asegurados por cobro en destino a través de MRW, Tealca y Zoom para que retires en tu oficina local de confianza.</p>
+                    </details>
+                    <details class="bg-zinc-950/40 border border-zinc-900 rounded p-2.5 cursor-pointer">
+                        <summary class="font-cyber text-xs text-white font-bold uppercase select-none">¿Cómo selecciono mi talla exacta?</summary>
+                        <p class="text-xs text-zinc-400 mt-2 leading-relaxed">Al presionar el botón de pedido, el sistema abrirá un selector interactivo. Si aún tienes dudas, nuestro equipo de soporte te indicará las medidas de sisa y largo en cm.</p>
+                    </details>
+                </div>
+            </div>
+
+            <!-- Phone and Direct Connection -->
+            <div class="space-y-4">
+                <h3 class="text-lg font-cyber font-bold text-white tracking-widest uppercase flex items-center gap-2">
+                    <i class="fa-solid fa-paper-plane text-red-500"></i> CONEXIÓN DIRECTA
+                </h3>
+                <p class="text-zinc-400 text-sm">
+                    ¿Quieres un trato uno a uno o deseas realizar una consulta por llamada convencional? Comunícate por nuestros medios:
+                </p>
+                
+                <div class="space-y-3 pt-2">
+                    <a href="tel:+584244253010" class="flex items-center gap-3 text-white hover:text-red-500 transition-colors">
+                        <span class="w-10 h-10 bg-zinc-900 border border-zinc-850 flex items-center justify-center rounded">
+                            <i class="fa-solid fa-phone text-red-500"></i>
+                        </span>
+                        <div>
+                            <span class="block text-[8px] text-zinc-500 uppercase font-cyber">Soporte por Llamada</span>
+                            <span class="font-cyber text-sm">+58 424-4253010</span>
+                        </div>
+                    </a>
+                    
+                    <a href="https://wa.me/584244253010" target="_blank" class="flex items-center gap-3 text-white hover:text-red-500 transition-colors">
+                        <span class="w-10 h-10 bg-zinc-900 border border-zinc-850 flex items-center justify-center rounded">
+                            <i class="fa-brands fa-whatsapp text-green-500 text-lg"></i>
+                        </span>
+                        <div>
+                            <span class="block text-[8px] text-zinc-500 uppercase font-cyber">Canal de Ventas WhatsApp</span>
+                            <span class="font-cyber text-sm">+58 424-4253010</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FLOATING WHATSAPP BUTTON -->
+    <div class="fixed bottom-6 right-6 z-40">
+        <a href="https://wa.me/584244253010?text=Hola%20Lucifex%20YK2!%20Quiero%20hacer%20una%20consulta%20general." target="_blank" rel="noopener noreferrer"
+           class="w-14 h-14 bg-green-600 hover:bg-green-500 text-white rounded-full flex items-center justify-center shadow-[0_0_20px_rgba(34,197,94,0.4)] hover:scale-105 transition-all duration-300"
+           title="WhatsApp Directo">
+            <i class="fa-brands fa-whatsapp text-2xl"></i>
+        </a>
+    </div>
+
+    <!-- MODAL DE SELECCIÓN DE TALLA (CORRECCIÓN CRÍTICA DE INTERFAZ) -->
+    <div id="size-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="bg-[#050508] border border-red-600/30 w-full max-w-md p-6 relative rounded-lg shadow-[0_0_50px_rgba(255,0,60,0.15)] blueprint-container">
+            <!-- Tech border decoration -->
+            <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-red-600 via-red-500 to-red-600"></div>
+            
+            <button onclick="closeSizeModal()" class="absolute top-4 right-4 text-zinc-500 hover:text-red-500 transition-colors">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+
+            <div class="space-y-4">
+                <span class="text-[9px] font-cyber text-red-500 tracking-widest uppercase block">// FICHA DE ESPECIFICACIONES</span>
+                <h3 id="modal-product-name" class="text-lg font-cyber font-black text-white uppercase tracking-wider">PRENDA</h3>
+                
+                <p class="text-zinc-400 text-xs leading-relaxed uppercase tracking-wider">
+                    Selecciona una de las especificaciones de patronaje para proceder con tu orden vía WhatsApp:
+                </p>
+
+                <!-- Size selection buttons container -->
+                <div id="sizes-container" class="grid grid-cols-4 gap-2 py-2"></div>
+
+                <!-- Error Message Container (Inline) -->
+                <div id="modal-error-message" class="hidden text-red-500 font-cyber text-[10px] tracking-wider uppercase flex items-center gap-2 border border-red-500/20 bg-red-950/10 p-2.5 rounded">
+                    <i class="fa-solid fa-triangle-exclamation animate-pulse"></i>
+                    <span>Debes seleccionar una especificación/talla</span>
+                </div>
+
+                <!-- CTA Actions -->
+                <div class="grid grid-cols-2 gap-3 pt-2">
+                    <button onclick="closeSizeModal()" class="py-3 border border-zinc-800 hover:border-zinc-700 bg-zinc-950 text-zinc-500 hover:text-white font-cyber text-xs tracking-widest transition-all">
+                        [ ABORTAR ]
+                    </button>
+                    <button id="modal-submit-btn" class="py-3 bg-red-600 hover:bg-red-700 text-white font-cyber text-xs tracking-widest font-black transition-all shadow-[0_0_15px_rgba(255,0,60,0.3)]">
+                        [ CONFIRMAR ]
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-black py-8 border-t border-zinc-950 text-center text-xs text-zinc-600 font-cyber">
+        <div class="max-w-7xl mx-auto px-4">
+            <p class="uppercase tracking-widest">&copy; 2026 LUCIFEX YK2. DISEÑO CURADO POR FELIX SARTI & LUCIANA CHAVEZ.</p>
+            <p class="text-zinc-800 mt-2 text-[9px] tracking-wider">TODOS LOS DERECHOS RESERVADOS. VENEZUELA.</p>
+        </div>
+    </footer>
+
+    <!-- SCRIPT LOGIC (FIXING BUGS, ENABLING BLUEPRINT VECTOR RENDERS & REMOVING ALERT) -->
+    <script>
+        // Highly descriptive product catalog with native SVG vector schemas instead of images
+        const products = [
+            {
+                id: 1,
+                name: "Camiseta 'Angelus' Gothic Tee",
+                category: "tops",
+                badge: "BOX FIT // 240G",
+                description: "Corte exagerado, cuello grueso de 3cm y costuras de alta tensión. Estampa de ángel de inspiración gótica industrial.",
+                sizes: ["S", "M", "L", "XL"],
+                svg: `<svg viewBox="0 0 100 100" class="w-full h-full stroke-red-500 fill-none stroke-[0.8] opacity-80">
+                        <path d="M 30 20 L 10 28 L 18 45 L 30 38" />
+                        <path d="M 70 20 L 90 28 L 82 45 L 70 38" />
+                        <path d="M 30 20 L 32 15 C 40 18, 60 18, 68 15 L 70 20 L 70 38 L 74 85 L 26 85 L 30 38 Z" />
+                        <path d="M 32 15 C 40 22, 60 22, 68 15" stroke-dasharray="2 2" />
+                        <line x1="50" y1="10" x2="50" y2="90" stroke="#1d4ed8" stroke-dasharray="1 3" />
+                        <line x1="10" y1="50" x2="90" y2="50" stroke="#1d4ed8" stroke-dasharray="1 3" />
+                        <rect x="36" y="32" width="28" height="32" stroke="#ff003c" stroke-dasharray="2 2" />
+                        <text x="50" y="50" class="fill-red-500 stroke-none font-cyber text-[5px] text-center" text-anchor="middle">ANGELUS GRAF</text>
+                      </svg>`
+            },
+            {
+                id: 2,
+                name: "Camiseta 'Heretic' Wash Tee",
+                category: "tops",
+                badge: "ACID WASH // HEAVY",
+                description: "Lavado ácido artesanal de fábrica. Algodón de alta densidad texturizado con gráficos de cruz gótica y calavera.",
+                sizes: ["S", "M", "L", "XL"],
+                svg: `<svg viewBox="0 0 100 100" class="w-full h-full stroke-red-500 fill-none stroke-[0.8] opacity-80">
+                        <path d="M 30 20 L 10 28 L 18 45 L 30 38" />
+                        <path d="M 70 20 L 90 28 L 82 45 L 70 38" />
+                        <path d="M 30 20 L 32 15 C 40 18, 60 18, 68 15 L 70 20 L 70 38 L 74 85 L 26 85 L 30 38 Z" />
+                        <path d="M 32 15 C 40 22, 60 22, 68 15" stroke-dasharray="2 2" />
+                        <line x1="50" y1="10" x2="50" y2="90" stroke="#1d4ed8" stroke-dasharray="1 3" />
+                        <path d="M 50 30 L 50 65 M 40 40 L 60 40" stroke="#ff003c" />
+                        <text x="50" y="52" class="fill-red-500 stroke-none font-cyber text-[4px] text-center" text-anchor="middle">HERETIC COMP</text>
+                      </svg>`
+            },
+            {
+                id: 3,
+                name: "Shorts 'Spiderweb' Denim",
+                category: "bottoms",
+                badge: "WIDE FIT // DENIM",
+                description: "Tejido vaquero rígido de 14 onzas, bolsillos frontales profundos con bordado de araña en técnica outline.",
+                sizes: ["30", "32", "34", "36"],
+                svg: `<svg viewBox="0 0 100 100" class="w-full h-full stroke-red-500 fill-none stroke-[0.8] opacity-80">
+                        <path d="M 25 20 L 75 20 L 73 28 L 27 28 Z" />
+                        <path d="M 27 28 L 22 68 L 47 68 L 50 48 L 53 68 L 78 68 L 73 28" />
+                        <line x1="50" y1="10" x2="50" y2="90" stroke="#1d4ed8" stroke-dasharray="1 3" />
+                        <line x1="10" y1="48" x2="90" y2="48" stroke="#1d4ed8" stroke-dasharray="1 3" />
+                        <path d="M 28 28 C 30 38, 38 40, 38 40 M 72 28 C 70 38, 62 40, 62 40" stroke-dasharray="1 1" />
+                        <text x="50" y="38" class="fill-red-500 stroke-none font-cyber text-[5px] text-center" text-anchor="middle">DENIM SHORTS</text>
+                      </svg>`
+            },
+            {
+                id: 4,
+                name: "Jeans Baggy 'Heaven Can Wait'",
+                category: "bottoms",
+                badge: "EXTREME WIDE",
+                description: "Nuestros pantalones más anchos de la colección. Costura triple reforzada y calaveras bordadas en los bolsillos traseros.",
+                sizes: ["30", "32", "34", "36"],
+                svg: `<svg viewBox="0 0 100 100" class="w-full h-full stroke-red-500 fill-none stroke-[0.8] opacity-80">
+                        <path d="M 28 15 L 72 15 L 70 23 L 30 23 Z" />
+                        <path d="M 30 23 L 15 88 L 46 88 L 50 42 L 54 88 L 85 88 L 70 23" />
+                        <line x1="50" y1="10" x2="50" y2="95" stroke="#1d4ed8" stroke-dasharray="1 3" />
+                        <path d="M 25 40 Q 28 50, 20 65 M 75 40 Q 72 50, 80 65" stroke-dasharray="2 2" />
+                        <text x="50" y="32" class="fill-red-500 stroke-none font-cyber text-[5px] text-center" text-anchor="middle">BAGGY ARCH</text>
+                      </svg>`
+            },
+            {
+                id: 5,
+                name: "Zapatillas 'Vans Grunge Chain'",
+                category: "shoes",
+                badge: "PLATFORM // CHAINS",
+                description: "Zapatillas skater modificadas con cadenas de aleación, pasadores gigantes y herrajes metálicos inoxidables.",
+                sizes: ["38", "39", "40", "41", "42"],
+                svg: `<svg viewBox="0 0 100 100" class="w-full h-full stroke-red-500 fill-none stroke-[0.8] opacity-80">
+                        <path d="M 12 75 L 88 75 C 88 75, 92 70, 84 66 L 16 66 C 16 66, 10 70, 12 75 Z" />
+                        <path d="M 12 75 L 12 80 L 88 80 L 88 75" />
+                        <path d="M 16 66 L 24 38 L 44 42 L 72 58 L 84 66" />
+                        <path d="M 44 42 L 56 60" />
+                        <line x1="38" y1="46" x2="48" y2="52" stroke="#ff003c" />
+                        <line x1="34" y1="52" x2="44" y2="58" stroke="#ff003c" />
+                        <line x1="30" y1="58" x2="40" y2="64" stroke="#ff003c" />
+                        <line x1="50" y1="20" x2="50" y2="90" stroke="#1d4ed8" stroke-dasharray="1 3" />
+                        <text x="50" y="32" class="fill-red-500 stroke-none font-cyber text-[4px] text-center" text-anchor="middle">VANS CHAIN PLOT</text>
+                      </svg>`
+            },
+            {
+                id: 6,
+                name: "Zapatillas 'DC Skull Charm'",
+                category: "shoes",
+                badge: "FAT LACES",
+                description: "Inspiradas en el calzado de skate de los años 2000. Lengüeta súper acolchada de 4cm y colgante de calavera.",
+                sizes: ["38", "39", "40", "41", "42"],
+                svg: `<svg viewBox="0 0 100 100" class="w-full h-full stroke-red-500 fill-none stroke-[0.8] opacity-80">
+                        <path d="M 10 75 L 90 75 L 86 62 L 14 62 Z" />
+                        <path d="M 10 75 L 12 82 L 88 82 L 90 75" />
+                        <path d="M 14 62 L 28 32 L 55 35 L 75 50 L 86 62" />
+                        <path d="M 28 32 Q 35 25, 45 34 L 40 45" />
+                        <line x1="42" y1="38" x2="56" y2="48" stroke="#ff003c" stroke-width="1.5" />
+                        <line x1="38" y1="48" x2="52" y2="58" stroke="#ff003c" stroke-width="1.5" />
+                        <line x1="50" y1="15" x2="50" y2="90" stroke="#1d4ed8" stroke-dasharray="1 3" />
+                        <text x="50" y="24" class="fill-red-500 stroke-none font-cyber text-[4.5px] text-center" text-anchor="middle">FAT SNEAKER BLUEPRINT</text>
+                      </svg>`
+            }
+        ];
+
+        let selectedProduct = null;
+        let selectedSize = null;
+
+        // Render products as blueprints with SVGs directly
+        function renderProducts(filter = 'all') {
+            const grid = document.getElementById('product-grid');
+            if (!grid) return;
+            
+            grid.innerHTML = '';
+
+            const filteredProducts = filter === 'all' 
+                ? products 
+                : products.filter(p => p.category === filter);
+
+            filteredProducts.forEach(product => {
+                const card = document.createElement('div');
+                card.className = "product-card bg-[#09090b] border border-zinc-900 rounded-lg overflow-hidden flex flex-col justify-between group";
+                
+                card.innerHTML = `
+                    <!-- Blueprint Vector Container -->
+                    <div class="blueprint-container relative aspect-[4/5] w-full flex items-center justify-center p-6">
+                        <span class="absolute top-4 left-4 z-10 bg-red-600 text-[9px] tracking-widest font-cyber text-white font-extrabold px-2.5 py-1 rounded">
+                            ${product.badge}
+                        </span>
+                        
+                        <!-- Embedded Vector Diagram -->
+                        <div class="w-full h-full max-h-[80%] max-w-[80%] flex items-center justify-center">
+                            ${product.svg}
+                        </div>
+                        
+                        <!-- Overlay specs -->
+                        <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between text-zinc-500 text-[9px] font-cyber">
+                            <span>GRID UNIT: 1.5CM</span>
+                            <span>SCALE 1:10</span>
+                        </div>
+                    </div>
+
+                    <!-- Tech specs & CTA -->
+                    <div class="p-6 flex flex-col flex-grow justify-between bg-black/40 border-t border-zinc-950 space-y-4">
+                        <div class="space-y-2">
+                            <span class="text-[9px] text-zinc-500 tracking-widest uppercase font-cyber block mb-1">
+                                // ARCHIVO REGISTRO: P-${product.id * 79}
+                            </span>
+                            <h3 class="text-lg font-cyber font-bold tracking-tight text-white group-hover:text-red-500 transition-colors">
+                                ${product.name}
+                            </h3>
+                            <p class="text-zinc-400 text-xs leading-relaxed font-cyber uppercase tracking-wider text-[11px]">
+                                ${product.description}
+                            </p>
+                        </div>
+
+                        <!-- Sizing specifications info -->
+                        <div class="text-[10px] text-zinc-500 font-cyber">
+                            TALLAS ESTÁNDAR: [ ${product.sizes.join(" // ")} ]
+                        </div>
+
+                        <!-- Order CTA -->
+                        <button onclick="openSizeModal(${product.id})" 
+                           class="w-full py-3 bg-zinc-900 hover:bg-red-600 hover:text-white border border-zinc-800 hover:border-red-500 text-zinc-300 font-cyber text-xs tracking-widest font-bold transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-drafting-compass"></i>
+                            <span>SOLICITAR PRENDA</span>
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Filter operations
+        function filterProducts(category) {
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-red-600', 'text-white', 'border-red-500');
+                btn.classList.add('bg-zinc-900/50', 'text-zinc-400', 'border-zinc-800');
+            });
+
+            const activeBtn = document.getElementById(`btn-${category}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('bg-zinc-900/50', 'text-zinc-400', 'border-zinc-800');
+                activeBtn.classList.add('bg-red-600', 'text-white', 'border-red-500');
+            }
+
+            renderProducts(category);
+        }
+
+        // Modal Functionality for size selection (FIXED - NO CRASHES)
+        function openSizeModal(productId) {
+            selectedProduct = products.find(p => p.id === productId);
+            if (!selectedProduct) return;
+
+            document.getElementById('modal-product-name').textContent = selectedProduct.name;
+            
+            // Clean inline warning notification
+            const inlineError = document.getElementById('modal-error-message');
+            if (inlineError) {
+                inlineError.classList.add('hidden');
+            }
+
+            const sizesContainer = document.getElementById('sizes-container');
+            sizesContainer.innerHTML = '';
+            selectedSize = null;
+
+            // Generate size button elements
+            selectedProduct.sizes.forEach(size => {
+                const btn = document.createElement('button');
+                btn.className = "size-option-btn py-3 border border-zinc-800 bg-zinc-950 text-zinc-400 hover:text-white hover:border-zinc-500 text-xs font-cyber font-bold rounded transition-all";
+                btn.textContent = size;
+                btn.onclick = () => selectSize(btn, size);
+                sizesContainer.appendChild(btn);
+            });
+
+            // Set up Submit button behavior
+            const submitBtn = document.getElementById('modal-submit-btn');
+            submitBtn.onclick = submitOrder;
+
+            document.getElementById('size-modal').classList.remove('hidden');
+        }
+
+        function closeSizeModal() {
+            document.getElementById('size-modal').classList.add('hidden');
+            selectedProduct = null;
+            selectedSize = null;
+        }
+
+        function selectSize(element, size) {
+            const inlineError = document.getElementById('modal-error-message');
+            if (inlineError) {
+                inlineError.classList.add('hidden');
+            }
+
+            const buttons = document.querySelectorAll('.size-option-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-red-600', 'text-white', 'border-red-500');
+                btn.classList.add('bg-zinc-950', 'text-zinc-400', 'border-zinc-800');
+            });
+
+            element.classList.remove('bg-zinc-950', 'text-zinc-400', 'border-zinc-800');
+            element.classList.add('bg-red-600', 'text-white', 'border-red-500');
+            selectedSize = size;
+        }
+
+        function submitOrder() {
+            if (!selectedSize) {
+                const inlineError = document.getElementById('modal-error-message');
+                if (inlineError) {
+                    inlineError.classList.remove('hidden');
+                }
+                return;
+            }
+
+            const phoneNumber = "584244253010"; // Enterprise number
+            const messageText = encodeURIComponent(`¡Hola Lucifex YK2! Me interesa encargar el siguiente producto:\n\n*Prenda:* ${selectedProduct.name}\n*Talla:* ${selectedSize}\n\n¿Tienen disponibilidad de envío inmediato?`);
+            const whatsappUrl = `https://wa.me/${phoneNumber}?text=${messageText}`;
+
+            window.open(whatsappUrl, '_blank');
+            closeSizeModal();
+        }
+
+        // Initialize display on window load
+        window.onload = function() {
+            renderProducts('all');
+        }
+    </script>
+</body>
+</html>
